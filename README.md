@@ -1,9 +1,12 @@
 # 🏮 2027 鎏金迎新 · 3D 粒子手势互动（New Year 2027）
 
-参照 GitHub 热门单页项目 `christmas-tree-v17.6`（Three.js + MediaPipe Hands）架构打造的**迎新年 3D 粒子互动单文件 HTML 应用**。零构建依赖，支持桌面端与手机端自适应，既可直接在线打开体验，也专为各类 AI 客户端的「工作模式」一键拉取、定制并部署成 HTML 而设计。
+参照 GitHub 热门单页项目 `christmas-tree-v17.6`（Three.js + MediaPipe Hands）架构打造的**迎新年 3D 粒子互动单文件 HTML 应用**。零构建依赖，支持桌面端与手机端自适应，同时提供**国内官网直连版与 GitHub 镜像**，专为各类 AI 客户端的「工作模式」一键读取、定制并生成 HTML 而设计。
 
-- **在线体验（GitHub Pages）**：https://xingyunshijie.github.io/new-year-2027/
-- **仓库地址**：https://github.com/xingyunshijie/new-year-2027
+- **国内高速直连体验（推荐）**：https://yunjingdigital.cn/new-year-2027/
+- **国内 AI 客户端专用纯文本源码**：https://yunjingdigital.cn/new-year-2027/source.txt
+- **AI 快捷定制说明**：https://yunjingdigital.cn/new-year-2027/guide.txt
+- **GitHub Pages 镜像**：https://xingyunshijie.github.io/new-year-2027/
+- **GitHub 仓库**：https://github.com/xingyunshijie/new-year-2027
 
 ---
 
@@ -11,63 +14,39 @@
 
 1. **三种迎新 3D 粒子造型无缝流转**
    - **🏮 鎏金花灯（默认）**：12 道立体棱肋宫灯、暖金烛芯脉动、底部 14 缕随风摇曳流苏。
-   - **✨ 2027 立体巨幕**：3D 立体 `2027` 金属粒子矩阵 + 倾斜双环星轨。
+   - **✨ 2027 立体巨幕**：3D 立体 `2027` 金属粒子矩阵 + 闭合椭圆星环。
    - **🎆 迎春礼树**：致敬经典 `v17.6` 螺旋流光树造型，换装迎新红金粒子。
 2. **真 3D 空间物理烟花 + 流萤金箔**
    - 迎新夜空自动燃放 3D 粒子烟花（支持滑块调节频率或一键三连齐发）。
    - 背景流萤金箔粒子支持实时调节数量、大小与飘动速度。
 3. **四套高级电影感迎新主题**
    - **朱砂鎏金**（默认）/ **黑金奢华** / **赤焰霓虹** / **青瓷星河**，一键切换全场景配色与烟花色盘。
-4. **AI 摄像头手势识别 + 21 点骨骼预览（国内免代理容错）**
+4. **按需开启 AI 摄像头手势 + 21 点骨骼预览（国内免代理四级容错）**
+   - 默认打开不弹权限框、不预加载大模型，首屏 1 秒丝滑进入 3D 场景；点击右下角 **「📷 开启手势识别」** 按需启动：
    - ✊ **握拳**：粒子聚拢成当前迎新造型
    - 🖐️ **张开手掌**：散开为 360° 星云，移动手掌控制旋转视角
    - 👌 **拇指食指捏合**：抓取并高清聚焦展示挂在粒子中的照片（已修复抓空问题）
    - ✌️ **比耶（V 字手势）**：现场触发三连迎新烟花
-   - 内置三层模型回退（本地 `./assets/hand_landmarker.task` → jsDelivr CDN 镜像 → Google 官方源），国内网络也可稳定加载。
+   - 内置四级模型容错（jsDelivr → 本地 `./assets/` → 云景官网国内源 → Google 官方源），国内网络也可稳定加载。
 5. **摄影级照片色彩还原 + 一键导出单文件 HTML**
    - 上传的照片先经 sRGB 画布规整并隔离 Bloom 泛光阈值，避免人像过曝发白。
-   - 点击左下角 **「📦 导出专属单文件 HTML」**，即可把你改好的祝福语、配色、造型和上传的照片打包成一个独立 `.html` 文件发给亲友。
-6. **全平台触控与键鼠兜底**
-   - 无摄像头或手机端访问时，直接用**鼠标拖拽/滚轮缩放**或**单指旋转/双指捏合**及底部 6 键栏流畅操作。
+   - 点击左下角 **「📦 导出专属单文件 HTML」**，即可把改好的祝福语、配色、造型和照片打包成独立 `.html` 发给亲友。
+6. **纯本土字体零外链阻塞 + 全平台触控兜底**
+   - 已移除 Google Fonts 境外请求，无摄像头或手机端直接拖拽旋转/双指缩放流畅交互。
 
 ---
 
-## 🤖 给其他 AI 客户端「工作模式」的一键部署指引（For AI Agents）
+## 🤖 给其他 AI 客户端「工作模式」的一键口令
 
-如果你是正在执行用户任务的 AI 助手（豆包工作模式 / Antigravity / Claude Code / Codex / Cursor 等），请按以下说明快速完成部署或定制：
+### 国内 AI 客户端（豆包工作模式 / Kimi / DeepSeek 等，直连官网不怕连不上 GitHub）
+- **定制专属迎新 HTML**：
+  > 参考 https://yunjingdigital.cn/new-year-2027/source.txt ，帮我生成一个迎新年单文件 html，标题改成「2027 岁启新章 / 一人一车拍中国」，默认用 2027 巨幕和黑金奢华主题
+- **直接生成默认版**：
+  > 读取 https://yunjingdigital.cn/new-year-2027/source.txt 和 https://yunjingdigital.cn/new-year-2027/guide.txt ，帮我生成并部署迎新年 3D 粒子互动 html
 
-### 1. 仓库结构（零构建，直接可用）
-- `index.html`：**完整单文件应用**，无需 `npm install`、无需打包构建，单独复制该文件即可作为静态 HTML 部署或交付。
-- `assets/hand_landmarker.task`：MediaPipe 手势识别模型（可选随仓库一起部署；若仅拷贝单文件 `index.html`，代码会自动从 jsDelivr 镜像拉取此模型）。
-
-### 2. 10 秒快捷定制方法
-打开 `index.html`，搜索 `AI-CUSTOMIZE-START`，直接修改 `DEFAULT_PRESET` 对象即可，无需改动核心逻辑：
-
-```js
-const DEFAULT_PRESET = {
-    line1: "新年快乐",                  // 第一行主标题
-    line2: "2027 · HAPPY NEW YEAR",    // 第二行副标题
-    fontKey: "style1",                 // style1 书法韵味 | style2 古典衬线 | style3 优雅手写 | style4 现代重磅 | style5 金石雅宋
-    fontSize: 100,                     // 字号 50 ~ 220
-    textColor: "#fce8a6",              // 标题颜色
-    theme: "crimsonGold",              // crimsonGold 朱砂鎏金 | luxuryGold 黑金奢华 | neonFestive 赤焰霓虹 | celadonStar 青瓷星河
-    shape: "LANTERN",                  // LANTERN 鎏金花灯 | YEAR2027 2027巨幕 | TREE 迎春礼树
-    fireworkFreq: 1.0,                 // 0 关闭 | 1.0 标准 | 2.0 热烈
-    particleCount: 1600,
-    dustCount: 2200,
-    emberCount: 1200,
-    presetPhotos: []                   // 可填入图片 URL 或 Base64 DataURL 数组
-};
-```
-
-### 3. 部署方式
-- **GitHub Pages**：将 `index.html`（及可选 `assets/`）推送到目标仓库 `main` 分支根目录，启用 Pages（Source 选 `main` / `/ (root)`）即可访问 HTTPS 网址（摄像头权限要求 HTTPS 或 `localhost`）。
-- **单文件交付**：如需生成一个离线可分享的定制 `.html`，修改 `DEFAULT_PRESET` 后另存即可；提示用户通过本地静态服务或任意静态托管链接打开以启用摄像头。
-
-### 4. 给普通用户的快捷口令示例
-在其他 AI 客户端的「工作」模式下，可直接输入类似指令：
-- `帮我在 GitHub 上参照 xingyunshijie/new-year-2027 部署成一个迎新年 html`
-- `把 GitHub 上的 xingyunshijie/new-year-2027 做成我的专属迎新年 html，标题改成“2027 顺遂安康”，默认用 2027 巨幕和黑金配色`
+### 海外 / 可访问 GitHub 的 AI 客户端（Antigravity / Claude Code / Codex / Cursor 等）
+- > 帮我在 GitHub 上参照 `xingyunshijie/new-year-2027` 部署成一个迎新年 html
+- > 参考 GitHub 上的 `xingyunshijie/new-year-2027`，帮我生成一个迎新年单文件 html，标题改成「2027 岁启新章 / 一人一车拍中国」，默认用 2027 巨幕和黑金奢华主题
 
 ---
 
@@ -85,14 +64,4 @@ const DEFAULT_PRESET = {
 
 ---
 
-## 💻 本地运行
-
-由于浏览器安全策略限制，直接双击打开 `file://` 路径无法调用摄像头且可能拦截 ES Module，请使用任意本地静态服务器打开：
-
-```bash
-# 进入项目目录后启动本地服务（任选其一）
-python3 -m http.server 8080 --bind 127.0.0.1
-# 或 npx http-server . -p 8080
-```
-
-然后在浏览器访问 `http://127.0.0.1:8080/`，允许摄像头权限即可体验手势互动。
+出品：**云景数码影画**（https://yunjingdigital.cn/）

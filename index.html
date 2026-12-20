@@ -9,11 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="format-detection" content="telephone=no">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHRleHQgeD0iMzIiIHk9IjU0IiBmb250LXNpemU9IjUxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn4+uPC90ZXh0Pjwvc3ZnPg==">
-    <title>2027 鎏金迎新 · 3D 粒子手势互动</title>
-
-    <!-- 异步加载装饰字体，国内无网/慢网自动优雅回退到系统中文字体，不阻塞首屏 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Abril+Fatface&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" media="print" onload="this.media='all'">
+    <title>2027 鎏金迎新 · 3D 粒子手势互动 · 云景数码影画</title>
 
     <style>
         /* ================= 1. 基础变量与全局重置 ================= */
@@ -420,7 +416,7 @@
             font-size: 11px;
         }
 
-        /* ================= 5. 摄像头与底部手势提示 ================= */
+        /* ================= 5. 摄像头按需开关与底部提示 ================= */
         #webcam-wrapper {
             position: absolute;
             bottom: 14px;
@@ -494,13 +490,44 @@
         }
         .cam-retry.show { display: block; }
 
+        /* 右下角按需开启手势悬浮卡片（未启动摄像头时展示，避免自动加载 7.5MB 模型） */
+        #gesture-launch-btn {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            z-index: 26;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(230, 190, 106, 0.5);
+            background: rgba(20, 12, 16, 0.82);
+            color: var(--accent-bright);
+            font-size: 11.5px;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+        #gesture-launch-btn:hover {
+            border-color: #fff;
+            background: rgba(230, 190, 106, 0.22);
+            transform: translateY(-1px);
+            box-shadow: 0 0 18px rgba(230, 190, 106, 0.35);
+        }
+
         #gesture-hint {
             position: absolute;
-            bottom: 12px;
+            bottom: 28px;
             left: 50%;
             transform: translateX(-50%);
             max-width: min(90vw, 680px);
-            padding: 5px 14px;
+            padding: 4px 14px;
             border-radius: 999px;
             background: rgba(12, 8, 10, 0.56);
             border: 1px solid rgba(230, 190, 106, 0.18);
@@ -517,10 +544,31 @@
             z-index: 15;
         }
 
+        /* 底部克制品牌小字落款 */
+        #brand-credit {
+            position: fixed;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 16;
+            font-size: 10.5px;
+            letter-spacing: 2.2px;
+            color: rgba(230, 190, 106, 0.54);
+            text-decoration: none;
+            pointer-events: auto;
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+            font-family: 'Songti SC', 'STSong', 'PingFang SC', serif;
+            white-space: nowrap;
+        }
+        #brand-credit:hover {
+            color: rgba(252, 232, 166, 0.92);
+            text-shadow: 0 0 10px rgba(230, 190, 106, 0.45);
+        }
+
         /* 轻量 Toast 反馈（置于底部状态栏上方，避免遮挡顶部祝福语） */
         #toast {
             position: fixed;
-            bottom: 48px;
+            bottom: 62px;
             left: 50%;
             transform: translateX(-50%) translateY(10px);
             padding: 7px 16px;
@@ -723,10 +771,15 @@
             .particle-scroll-container { max-height: 175px; }
 
             #gesture-hint {
-                bottom: calc(70px + env(safe-area-inset-bottom));
+                bottom: calc(84px + env(safe-area-inset-bottom));
                 font-size: 10.5px;
                 padding: 4px 10px;
             }
+            #brand-credit {
+                bottom: calc(66px + env(safe-area-inset-bottom));
+                font-size: 10px;
+            }
+            #gesture-launch-btn { display: none; }
             #webcam-wrapper {
                 top: calc(8px + env(safe-area-inset-top));
                 left: 8px;
@@ -934,19 +987,23 @@
             <label class="elegant-btn">+ 上传照片<input type="file" id="file-input" multiple accept="image/*"></label>
             <button class="elegant-btn" onclick="openDeleteManager()">▣ 管理照片</button>
             <label class="elegant-btn">♫ 更换音乐<input type="file" id="music-input" accept="audio/*"></label>
-            <button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 开关镜头</button>
+            <button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 开启手势</button>
             <button class="elegant-btn btn-span-2" onclick="exportStandaloneHTML()">📦 导出专属单文件 HTML</button>
         </div>
     </div>
 
-    <!-- 底部状态提示 -->
+    <!-- 底部状态提示与品牌小字落款 -->
     <div id="gesture-hint">正在点亮 2027 新年星河...</div>
+    <a id="brand-credit" href="https://yunjingdigital.cn/" target="_blank" rel="noopener noreferrer">云景数码影画</a>
 
-    <!-- 右下角手势摄像头小窗 -->
-    <div id="webcam-wrapper">
+    <!-- 右下角按需开启手势入口（点击后才启动摄像头与加载模型，零流量浪费） -->
+    <button id="gesture-launch-btn" onclick="enableGestureControl()">📷 开启手势识别</button>
+
+    <!-- 右下角手势摄像头小窗（默认隐藏，点击开启手势后显示） -->
+    <div id="webcam-wrapper" class="camera-hidden">
         <canvas id="webcam-canvas" width="320" height="240"></canvas>
         <div id="cam-status"></div>
-        <div id="cam-msg">等待启动摄像头</div>
+        <div id="cam-msg">点击开启手势</div>
         <button id="cam-retry" class="cam-retry" title="重试连接摄像头与手势识别">重试</button>
     </div>
     <video id="webcam-video" autoplay playsinline muted style="display:none"></video>
@@ -980,7 +1037,7 @@
         import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 
         // ================= AI 客户端快捷定制区 (AI-CUSTOMIZE-START) =================
-        // 其他 AI 助手（豆包/Claude/Codex/Cursor 等）可直接修改此对象中的默认值，
+        // 其他 AI 助手（豆包工作模式 / Claude / Codex / Cursor 等）可直接修改此对象中的默认值，
         // 无需改动下方核心逻辑，即可一键为不同用户定制专属迎新年单文件 HTML。
         const DEFAULT_PRESET = {
             line1: "新年快乐",
@@ -994,6 +1051,8 @@
             particleCount: 1600,
             dustCount: 2200,
             emberCount: 1200,
+            brandText: "云景数码影画",
+            brandUrl: "https://yunjingdigital.cn/",
             presetPhotos: []           // 可填入图片 URL 或 data:image/... Base64 数组
         };
 
@@ -1003,9 +1062,11 @@
 
         const DB_NAME = "GrandNewYear2027_DB_v1";
         const STORAGE_KEY = "ny2027_ui_config_v1";
+        // 四级模型容错：优先免费 CDN 加速，失败回退本地/云景官网国内源，最后回退官方源
         const MODEL_SOURCES = [
-            "./assets/hand_landmarker.task",
             "https://cdn.jsdelivr.net/gh/xingyunshijie/new-year-2027@main/assets/hand_landmarker.task",
+            "./assets/hand_landmarker.task",
+            "https://yunjingdigital.cn/new-year-2027/assets/hand_landmarker.task",
             "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
         ];
         const WASM_ROOT = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm";
@@ -1079,11 +1140,11 @@
         };
 
         const FONT_STYLES = {
-            style1: { font: "'Ma Shan Zheng', 'Xingkai SC', 'STKaiti', 'Kaiti SC', cursive", spacing: "5px", shadow: "0 0 26px rgba(230, 70, 50, 0.55), 0 4px 16px rgba(0, 0, 0, 0.8)" },
-            style2: { font: "'Cinzel', 'Songti SC', 'STSong', serif", spacing: "6px", shadow: "0 0 24px rgba(255, 215, 110, 0.52), 0 4px 16px rgba(0, 0, 0, 0.78)" },
-            style3: { font: "'Great Vibes', 'Snell Roundhand', 'STKaiti', cursive", spacing: "2px", shadow: "0 0 20px rgba(255, 200, 170, 0.65), 0 4px 14px rgba(0, 0, 0, 0.8)" },
-            style4: { font: "'Abril Fatface', 'PingFang SC', 'Microsoft YaHei', sans-serif", spacing: "2px", shadow: "0 6px 20px rgba(0, 0, 0, 0.85), 0 0 16px rgba(255, 210, 110, 0.35)" },
-            style5: { font: "'ZCOOL XiaoWei', 'Songti SC', 'SimSun', serif", spacing: "7px", shadow: "0 0 22px rgba(255, 224, 150, 0.45), 0 4px 14px rgba(0, 0, 0, 0.82)" }
+            style1: { font: "'Xingkai SC', 'STXingkai', 'Kaiti SC', 'STKaiti', 'KaiTi', serif", spacing: "5px", shadow: "0 0 26px rgba(230, 70, 50, 0.55), 0 4px 16px rgba(0, 0, 0, 0.8)" },
+            style2: { font: "'Songti SC', 'STSong', 'Noto Serif SC', 'Times New Roman', serif", spacing: "6px", shadow: "0 0 24px rgba(255, 215, 110, 0.52), 0 4px 16px rgba(0, 0, 0, 0.78)" },
+            style3: { font: "'Snell Roundhand', 'Kaiti SC', 'STKaiti', 'Brush Script MT', cursive", spacing: "2px", shadow: "0 0 20px rgba(255, 200, 170, 0.65), 0 4px 14px rgba(0, 0, 0, 0.8)" },
+            style4: { font: "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif", spacing: "3px", shadow: "0 6px 20px rgba(0, 0, 0, 0.85), 0 0 16px rgba(255, 210, 110, 0.35)" },
+            style5: { font: "'FangSong', 'STFangsong', 'Songti SC', 'SimSun', serif", spacing: "8px", shadow: "0 0 22px rgba(255, 224, 150, 0.45), 0 4px 14px rgba(0, 0, 0, 0.82)" }
         };
 
         const IS_MOBILE = (window.matchMedia && (
@@ -1125,7 +1186,8 @@
             hand: { detected: false, x: 0, y: 0, gesture: 'none', landmarks: null },
             rotation: { x: 0, y: 0 },
             uiVisible: true,
-            cameraVisible: true,
+            cameraVisible: false,
+            gestureEnabled: false,
             lastPeaceTime: 0
         };
 
@@ -2267,9 +2329,28 @@
             const btn = document.getElementById('toggle-ui-btn');
             if (btn) btn.innerText = STATE.uiVisible ? '👁 隐藏界面' : '👁 显示界面';
         };
+        window.enableGestureControl = async () => {
+            STATE.gestureEnabled = true;
+            STATE.cameraVisible = true;
+            document.getElementById('gesture-launch-btn')?.classList.add('hidden');
+            document.getElementById('webcam-wrapper')?.classList.remove('camera-hidden');
+            const camBtn = document.getElementById('toggle-cam-btn');
+            if (camBtn) camBtn.innerText = '📷 隐藏镜头';
+            if (CAM_STATE !== 'live') {
+                showToast("📷 正在请求摄像头并加载 AI 手势模型…", 2600);
+                await initMediaPipe();
+            }
+        };
+
         window.toggleCameraDisplay = () => {
+            if (!STATE.gestureEnabled) {
+                window.enableGestureControl();
+                return;
+            }
             STATE.cameraVisible = !STATE.cameraVisible;
             document.getElementById('webcam-wrapper').classList.toggle('camera-hidden', !STATE.cameraVisible);
+            const camBtn = document.getElementById('toggle-cam-btn');
+            if (camBtn) camBtn.innerText = STATE.cameraVisible ? '📷 隐藏镜头' : '📷 显示镜头';
         };
         window.toggleFullScreen = () => {
             const el = document.documentElement;
@@ -2394,6 +2475,9 @@
         let camStarting = false;
 
         function camHint() {
+            if (!STATE.gestureEnabled) {
+                return IS_MOBILE ? ' · 点下方『镜头』开启手势' : ' · 点右下角开启 AI 手势';
+            }
             if (CAM_STATE === 'live') {
                 if (MODEL_STATE === 'loading') return ' · 手势模型加载中…';
                 if (MODEL_STATE === 'failed') return ' · 手势离线（键鼠/触控可用）';
@@ -2970,8 +3054,19 @@
                 createDefaultPhotos();
             }
 
-            // 启动摄像头与手势模型（非阻塞，权限被拒或无摄像头也不影响键鼠/触控体验）
-            initMediaPipe();
+            // 应用品牌小字落款配置
+            const brandEl = document.getElementById('brand-credit');
+            if (brandEl) {
+                if (DEFAULT_PRESET.brandText) {
+                    brandEl.innerText = DEFAULT_PRESET.brandText;
+                    brandEl.href = DEFAULT_PRESET.brandUrl || 'https://yunjingdigital.cn/';
+                } else {
+                    brandEl.classList.add('hidden');
+                }
+            }
+
+            // 手势识别采用点击按需懒加载，首屏秒开且零多余流量消耗
+            refreshHint();
         }
 
         init();

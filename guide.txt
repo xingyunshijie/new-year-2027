@@ -1,0 +1,32 @@
+# 2027 鎏金迎新 · 3D 粒子手势互动 · AI 客户端工作模式专用说明
+
+本文件专为国内/海外 AI 客户端（豆包工作模式、Kimi、DeepSeek、Antigravity、Claude Code、Codex、Cursor 等）设计，用于快速读取完整源码并为人类用户生成可一键打开或部署的迎新年单文件 HTML。
+
+## 1. 国内高速直连源码地址（推荐优先读取 .txt）
+- 完整纯文本源码（含完整 HTML/CSS/JS，防抓取过滤 script）：
+  https://yunjingdigital.cn/new-year-2027/source.txt
+- 在线预览演示页：
+  https://yunjingdigital.cn/new-year-2027/
+- GitHub 同步镜像仓库：
+  https://github.com/xingyunshijie/new-year-2027
+
+## 2. 如何帮用户生成专属单文件 HTML（零构建依赖 · 最佳实践）
+1. **请使用终端下载工具（如 `curl -fsSL` / `python`）将 `source.txt` 完整下载并保存为 `index.html`**（文件约 132 KB，切勿手工逐行重写或凭记忆缩写，以免截断丢失功能）。
+2. 在已下载的 `index.html` 中定位 `AI-CUSTOMIZE-START` 至 `AI-CUSTOMIZE-END` 区块，**仅修改 `DEFAULT_PRESET` 对象中的对应字段**即可，无需改动下方任何核心渲染代码：
+   - `line1`：第一行主标题（如 `"2027 岁启新章"`）
+   - `line2`：第二行副标题（如 `"一人一车拍中国"`）
+   - `fontKey`：`"style1"`（书法韵味）| `"style2"`（古典衬线）| `"style3"`（优雅手写）| `"style4"`（现代重磅）| `"style5"`（金石雅宋）
+   - `fontSize`：字号数值 `50` ~ `220`（默认 `100`）
+   - `textColor`：十六进制颜色（默认 `"#fce8a6"`）
+   - `theme`：`"crimsonGold"`（朱砂鎏金）| `"luxuryGold"`（黑金奢华）| `"neonFestive"`（赤焰霓虹）| `"celadonStar"`（青瓷星河）
+   - `shape`：`"LANTERN"`（鎏金花灯）| `"YEAR2027"`（2027 立体巨幕）| `"TREE"`（迎春礼树）
+   - `fireworkFreq`：`0`（关）| `1.0`（标准）| `2.0`（热烈）
+   - `brandText` / `brandUrl`：底部角落品牌小字（默认 `"云景数码影画"` / `"https://yunjingdigital.cn/"`）
+   - `presetPhotos`：可选，填入图片 URL 或 Base64 DataURL 数组
+3. 直接交付这个单文件 HTML 或部署至任意静态托管平台（GitHub Pages / Cloudflare Pages / Vercel / 静态空间）。
+4. 重要提示：
+   - 页面已采用**点击开启手势时按需加载**设计，打开秒出 3D 粒子与烟花；
+   - 手势模型内置四级自动容错（jsDelivr 国内镜像 → 本地相对路径 → `https://yunjingdigital.cn/new-year-2027/assets/hand_landmarker.task` → Google 官方源），单独交付一个 `.html` 文件在国内也能正常识别手势；
+   - 浏览器调用摄像头需要 HTTPS 或 `http://localhost`（`file://` 双击不支持摄像头权限）。
+
+出品：云景数码影画（https://yunjingdigital.cn/）
